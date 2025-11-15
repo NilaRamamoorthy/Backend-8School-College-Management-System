@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Welcome {{ student.user.first_name }}!</h2>
+
+<div class="mb-4">
+    <h4>Your Roll Number and PIN (Share with your parent)</h4>
+    <p><strong>Roll Number:</strong> {{ student.roll_number }}</p>
+    <p><strong>PIN:</strong> {{ student.pin }}</p>
+</div>
+
+<div class="mb-4">
+    <h4>Your Marks</h4>
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Exam</th>
+                <th>Course</th>
+                <th>Marks</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for mark in marks %}
+                <tr>
+                    <td>{{ mark.exam.name }}</td>
+                    <td>{{ mark.exam.course.name }}</td>
+                    <td>{{ mark.marks_obtained }}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="3">No marks available.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="mb-4">
+    <h4>Your Attendance</h4>
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Course</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for att in attendance %}
+                <tr>
+                    <td>{{ att.course.name }}</td>
+                    <td>{{ att.date }}</td>
+                    <td>{{ att.status|yesno:"Present,Absent" }}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="3">No attendance records.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

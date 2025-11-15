@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Parent Login{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Parent Login</h2>
+
+{% if error %}
+<p class="text-danger">{{ error }}</p>
+{% endif %}
+
+<form method="post" class="mb-4">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label class="form-label">Student Roll Number:</label>
+        <input type="text" name="roll_number" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Student PIN:</label>
+        <input type="password" name="pin" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-primary">View Marks</button>
+</form>
+{% endblock %}
